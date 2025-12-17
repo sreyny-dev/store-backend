@@ -1,0 +1,38 @@
+server:
+  port: 8090
+
+spring:
+  cloud:
+    inetutils:
+      prefer-ip-address: true
+      default-hostname: localhost
+    gateway:
+      routes:
+        # USER SERVICE (login + user APIs) - NO STRIPPREFIX
+        - id: user-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/userservice/**
+          filters:
+            - StripPrefix=1
+        # PRODUCT SERVICE - you can add StripPrefix here later if needed
+        - id: product-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/productservice/**
+          filters:
+            - StripPrefix=1
+        # CATEGORY SERVICE
+        - id: category-service
+          uri: http://localhost:8080
+          predicates:
+            - Path=/category/**
+          filters:
+            - StripPrefix=1
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.cloud.gateway: TRACE
+
+

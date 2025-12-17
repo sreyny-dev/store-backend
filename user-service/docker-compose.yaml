@@ -1,0 +1,15 @@
+services:
+  user-db:
+    image: postgres:16.3-bullseye
+    container_name: user-db
+    ports:
+      - 1214:5432
+    environment:
+      POSTGRES_PASSWORD: user
+      POSTGRES_USER: user
+      POSTGRES_DB: user_db
+    volumes:
+      - user-vol:/var/lib/postgresql/data
+
+volumes:
+  user-vol:

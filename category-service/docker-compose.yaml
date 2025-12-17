@@ -1,0 +1,15 @@
+services:
+  category-db:
+    image: postgres:16.3-bullseye
+    container_name: category-db
+    ports:
+      - 1213:5432
+    environment:
+      POSTGRES_PASSWORD: category
+      POSTGRES_USER: category
+      POSTGRES_DB: category_db
+    volumes:
+      - category-vol:/var/lib/postgresql/data
+
+volumes:
+  category-vol:

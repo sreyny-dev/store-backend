@@ -1,0 +1,15 @@
+services:
+  product-db:
+    image: postgres:16.3-bullseye
+    container_name: product-db
+    ports:
+      - 1212:5432
+    environment:
+      POSTGRES_PASSWORD: product
+      POSTGRES_USER: product
+      POSTGRES_DB: product_db
+    volumes:
+      - product-vol:/var/lib/postgresql/data
+
+volumes:
+  product-vol:

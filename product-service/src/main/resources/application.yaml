@@ -1,0 +1,25 @@
+#spring.application.name=product-service
+#server.port = 8081
+##config daatsource
+#spring.datasource.driver-class-name=org.postgresql.Driver
+#spring.datasource.username=product
+#spring.datasource.password=product
+#spring.jpa.hibernate.ddl-auto=update
+#spring.datasource.url=jdbc:postgresql://localhost:1212/product_db
+
+spring:
+  application:
+    name: product-service
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:1212/product_db
+    username: product
+    password: product
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8081

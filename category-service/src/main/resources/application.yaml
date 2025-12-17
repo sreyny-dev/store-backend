@@ -1,0 +1,22 @@
+#spring.application.name=category-service
+#
+##config daatsource
+#spring.datasource.driver-class-name=org.postgresql.Driver
+#spring.datasource.username=category
+#spring.datasource.password=category
+#spring.jpa.hibernate.ddl-auto=update
+#spring.datasource.url=jdbc:postgresql://localhost:1213/category_db
+
+spring:
+  application:
+    name: category-service
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:1213/category_db
+    username: category
+    password: category
+
+  jpa:
+    hibernate:
+      ddl-auto: update

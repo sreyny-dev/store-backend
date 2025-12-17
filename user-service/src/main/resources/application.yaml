@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: user-services
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:1214/user_db
+    username: user
+    password: user
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    user:
+      name: nyny
+      password: nyny
+      roles: MANAGER
+
+server:
+  port: 8083
