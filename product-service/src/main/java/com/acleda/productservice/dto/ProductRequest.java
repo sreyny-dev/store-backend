@@ -7,7 +7,8 @@ public record ProductRequest(
         String name,
         String description,
         BigDecimal price,
+        Integer stock,
         String catId,
-        Boolean isActive
+        Boolean isInStock
 ) {
 }

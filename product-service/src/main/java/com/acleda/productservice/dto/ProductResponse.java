@@ -9,7 +9,8 @@ public record ProductResponse(
         String description,
         BigDecimal price,
         String catId,
-        Boolean isActive,
+        Integer stock,
+        Boolean isInStock,
         LocalDateTime createdAt
 ) {
 }

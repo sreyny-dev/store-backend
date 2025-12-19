@@ -30,7 +30,9 @@ public class Product {
     @Column(nullable = false)
     private String catId;
     @Column(nullable = false)
-    private Boolean isActive;
+    private Integer stock;
+    @Column(nullable = false)
+    private Boolean isInStock;
     @Column(nullable = false)
     private LocalDateTime createdAt;
 }

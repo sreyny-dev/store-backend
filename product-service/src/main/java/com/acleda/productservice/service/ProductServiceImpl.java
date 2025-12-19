@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -36,7 +37,8 @@ public class ProductServiceImpl implements ProductService {
         product.setDescription(productRequest.description());
         product.setPrice(productRequest.price());
         product.setCatId(category);
-        product.setIsActive(productRequest.isActive());
+        product.setStock(productRequest.stock());
+        product.setIsInStock(productRequest.isInStock());
         product.setCreatedAt(LocalDateTime.now());
         productRepository.save(product);
     }
@@ -53,7 +55,8 @@ public class ProductServiceImpl implements ProductService {
                 product.getDescription(),
                 product.getPrice(),
                 product.getCatId(),
-                product.getIsActive(),
+                product.getStock(),
+                product.getIsInStock(),
                 product.getCreatedAt()
         );
 
@@ -76,17 +79,37 @@ public class ProductServiceImpl implements ProductService {
         product.setDescription(updateRequest.description());
         product.setPrice(updateRequest.price());
         product.setCatId(catId);
-        product.setIsActive(updateRequest.isActive());
+        product.setStock(updateRequest.stock());
+        product.setIsInStock(updateRequest.isInStock());
         product.setCreatedAt(LocalDateTime.now());
         productRepository.save(product);
     }
 
     @Override
-    public void deleteProduct(String proId) {
+    public void deleteProductById(String proId) {
         Product product=productRepository.findById(proId)
                 .orElseThrow();
-        product.setIsActive(false);
-        productRepository.save(product);
+        productRepository.delete(product);
+    }
+
+    @Override
+    public List<ProductResponse> findAll() {
+        List<Product> categoryList = productRepository.findAll();
+
+        List<ProductResponse> productResponseList = categoryList
+                .stream()
+                .map(product -> new ProductResponse(
+                        product.getProId(),
+                        product.getName(),
+                        product.getDescription(),
+                        product.getPrice(),
+                        product.getCatId(),
+                        product.getStock(),
+                        product.getIsInStock(),
+                        product.getCreatedAt()))
+                .toList();
+
+        return productResponseList;
     }
 
     //For RestTemplate
